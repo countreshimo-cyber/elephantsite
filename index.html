@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elephant Eaters — bite by bite</title>
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://elephanteaters.net"/>
+  <meta property="og:title" content="Elephant Eaters — bite by bite"/>
+  <meta property="og:description" content="Your elephant is the goal that feels too big to start. We break it into pieces. Put it on your fridge. Watch it disappear. One piece at a time."/>
+  <meta property="og:image" content="https://elephanteaters.net/og-image.jpg"/>
+  <meta name="description" content="Your elephant is the goal that feels too big to start. We break it into pieces. Put it on your fridge. Watch it disappear. One piece at a time."/>
+  <!-- Twitter/X card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Elephant Eaters — bite by bite"/>
+  <meta name="twitter:description" content="Your elephant is the goal that feels too big to start. We break it into pieces. Put it on your fridge. Watch it disappear."/>
+  <meta name="twitter:image" content="https://elephanteaters.net/og-image.jpg"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --coral: #E07B39;
+  --coral-lt: #F4A261;
+  --black: #0D0D0D;
+  --near-black: #1A1A1A;
+  --dark-grey: #2D2D2D;
+  --mid-grey: #555555;
+  --light-grey: #CCCCCC;
+  --off-white: #F7F5F2;
+  --white: #FFFFFF;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; background: var(--white); color: var(--near-black); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  transition: padding 0.4s;
+}
+nav.scrolled { padding: 12px 48px; box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
+.nav-logo { height: 72px; width: auto; filter: brightness(0) invert(1); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.65); transition: color 0.3s; }
+.nav-links a:hover { color: var(--coral); }
+.nav-cta { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: var(--white); padding: 10px 24px; background: var(--coral); transition: background 0.3s; white-space: nowrap; }
+.nav-cta:hover { background: var(--coral-lt); }
+
+/* HERO */
+.hero { position: relative; height: 100vh; min-height: 700px; overflow: hidden; display: flex; align-items: flex-end; padding-bottom: 80px; background: var(--black); }
+.hero-bg { position: absolute; inset: 0; background-image: url('ee_elephant.jpg'); background-size: cover; background-position: center 30%; transform: scale(1.04); animation: heroZoom 12s ease-out forwards; opacity: 0.55; }
+@keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.0); } }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.88) 100%); }
+.hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 860px; opacity: 0; transform: translateY(30px); animation: fadeUp 1s ease forwards 0.5s; }
+.hero-eyebrow { font-size: 11px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+.hero-orient { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 20px; max-width: 480px; }
+.hero-headline { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(44px, 6.5vw, 84px); color: var(--white); line-height: 1.08; margin-bottom: 24px; text-shadow: 0 2px 24px rgba(0,0,0,0.5); }
+.hero-headline em { font-style: normal; color: var(--coral); }
+.hero-sub { font-size: clamp(16px, 2vw, 22px); font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.7; max-width: 520px; margin-bottom: 44px; }
+.hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.btn-primary { display: inline-block; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; background: var(--coral); color: var(--white); padding: 18px 44px; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+.btn-primary:hover { background: var(--coral-lt); transform: translateY(-2px); }
+.btn-ghost { font-size: 13px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.65); border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 2px; transition: color 0.25s, border-color 0.25s; }
+.btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+/* STATEMENT */
+.statement { background: var(--near-black); padding: 64px 80px; display: flex; align-items: center; gap: 48px; }
+.statement-line { width: 60px; height: 2px; background: var(--coral); flex-shrink: 0; }
+.statement-text { font-family: 'Zilla Slab', serif; font-size: clamp(22px, 3vw, 34px); font-weight: 400; color: var(--white); line-height: 1.5; }
+.statement-text strong { color: var(--coral); font-weight: 700; }
+
+/* SECTION */
+.section-label { font-size: 11px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+.section-title { font-family: 'Zilla Slab', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: var(--near-black); line-height: 1.15; margin-bottom: 56px; }
+
+/* HOW IT WORKS */
+.how { padding: 120px 80px; background: var(--white); }
+.video-wrap { margin-bottom: 60px; }
+.video-placeholder { background: var(--near-black); aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; }
+.video-placeholder p { color: var(--mid-grey); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--light-grey); }
+.step { padding: 48px 36px 48px 0; border-right: 1px solid var(--light-grey); opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.step:last-child { border-right: none; padding-right: 0; }
+.step.visible { opacity: 1; transform: translateY(0); }
+.step-num { font-family: 'Zilla Slab', serif; font-size: 52px; font-weight: 700; color: var(--light-grey); line-height: 1; margin-bottom: 20px; }
+.step-title { font-family: 'Zilla Slab', serif; font-size: 19px; font-weight: 700; color: var(--near-black); margin-bottom: 14px; line-height: 1.3; }
+.step-body { font-size: 15px; font-weight: 400; color: var(--mid-grey); line-height: 1.75; }
+
+/* OFFER */
+.offer { background: var(--off-white); padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.offer-body { font-size: 16px; font-weight: 300; color: var(--dark-grey); line-height: 1.8; margin-bottom: 36px; }
+.offer-products { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.offer-product { display: flex; align-items: center; gap: 16px; padding: 22px 24px; background: var(--white); border-left: 3px solid var(--coral); }
+.offer-product-name { font-family: 'Zilla Slab', serif; font-size: 16px; font-weight: 700; color: var(--near-black); margin-bottom: 5px; }
+.offer-product-desc { font-size: 14px; font-weight: 400; color: var(--mid-grey); line-height: 1.5; }
+.offer-product-price { margin-left: auto; font-family: 'Zilla Slab', serif; font-size: 18px; font-weight: 700; color: var(--coral); white-space: nowrap; padding-left: 16px; }
+.offer-intl { font-size: 11px; color: var(--mid-grey); font-style: italic; padding: 4px 24px 8px; }
+
+/* KIT PHOTO PLACEHOLDER */
+.kit-photo-placeholder { margin-bottom: 20px; background: var(--near-black); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.kit-photo-placeholder p { color: var(--mid-grey); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.kit-photo-placeholder span { font-size: 11px; color: rgba(255,255,255,0.2); font-style: italic; }
+
+/* CHEAT BLOCK — more prominent */
+.cheat-block { padding: 28px 28px; border-left: 3px solid var(--coral); border-top: 1px solid rgba(224,123,57,0.3); background: var(--near-black); margin-bottom: 28px; }
+.cheat-block-name { font-family: 'Zilla Slab', serif; font-size: 20px; font-weight: 700; color: var(--coral); margin-bottom: 10px; }
+.cheat-block-desc { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.7; }
+
+.offer-img-wrap { position: relative; display: block; line-height: 0; }
+.offer-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 30%; display: block; }
+.offer-img-badge { position: absolute; bottom: 0; left: 0; background: var(--coral); color: var(--white); padding: 18px 22px; font-size: 13px; font-weight: 500; line-height: 1.5; max-width: 240px; z-index: 2; }
+
+/* PWYW */
+.pwyw { padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--white); }
+.pwyw .section-title { margin-bottom: 24px; }
+.pwyw-body { font-size: 16px; font-weight: 300; color: var(--dark-grey); line-height: 1.8; margin-bottom: 36px; }
+.pwyw-tiers { display: flex; flex-direction: column; gap: 2px; }
+.pwyw-tier { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--off-white); font-size: 15px; font-weight: 300; color: var(--dark-grey); }
+.pwyw-tier.suggested { background: var(--coral); color: var(--white); font-weight: 500; }
+.pwyw-tier-price { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 17px; padding-left: 16px; }
+.pwyw-note { font-size: 13px; font-weight: 300; color: var(--mid-grey); font-style: italic; margin-top: 12px; text-align: center; }
+
+/* SCIENCE */
+.science { background: var(--near-black); padding: 120px 80px; }
+.science .section-title { color: var(--white); }
+.science-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--dark-grey); border: 1px solid var(--dark-grey); }
+.science-item { background: var(--near-black); padding: 40px 36px; opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.6s; }
+.science-item.visible { opacity: 1; transform: translateY(0); }
+.science-num { font-size: 10px; font-weight: 400; letter-spacing: 3px; color: var(--coral); margin-bottom: 16px; }
+.science-claim { font-family: 'Zilla Slab', serif; font-size: 17px; font-weight: 700; color: var(--white); line-height: 1.5; margin-bottom: 12px; }
+.science-evidence { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.7); line-height: 1.7; }
+.science-link { color: var(--coral); text-decoration: none; font-size: 12px; opacity: 0.8; transition: opacity 0.2s; }
+.science-link:hover { opacity: 1; }
+
+/* FOUNDER */
+.founder { background: var(--off-white); padding: 120px 80px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+.founder-img-wrap { position: relative; }
+.founder-img { width: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: center top; display: block; }
+.founder-img-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.founder .section-title { margin-bottom: 20px; }
+.founder-body { font-size: 16px; font-weight: 300; color: var(--dark-grey); line-height: 1.9; margin-bottom: 16px; }
+.founder-name { font-family: 'Zilla Slab', serif; font-size: 19px; font-weight: 700; color: var(--near-black); margin-top: 28px; margin-bottom: 6px; }
+.founder-bio { font-size: 14px; font-weight: 400; color: var(--mid-grey); line-height: 1.8; margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--light-grey); }
+
+/* TRY IT */
+.try-it { background: var(--near-black); padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.try-it .section-label { color: var(--coral); }
+.try-it .section-title { color: var(--white); margin-bottom: 16px; }
+.try-it-body { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 16px; }
+.sticker-note { font-size: 13px; color: var(--coral); margin-bottom: 16px; }
+.sticker-note a { color: var(--coral); text-decoration: underline; text-underline-offset: 3px; }
+.try-it-disclaimer { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); font-style: italic; line-height: 1.7; }
+.form-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 48px; }
+.form-field { margin-bottom: 24px; }
+.form-label { display: block; font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+.form-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 12px 0; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 300; color: var(--white); outline: none; transition: border-color 0.3s; }
+.form-input:focus { border-color: var(--coral); }
+.form-input::placeholder { color: rgba(255,255,255,0.2); }
+.radio-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-option { position: relative; }
+.radio-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-label { display: block; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.2s; font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.4; }
+.radio-option input:checked + .radio-label { border-color: var(--coral); color: var(--white); background: rgba(224,123,57,0.1); }
+.radio-label:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+.form-submit { width: 100%; background: var(--coral); color: var(--white); border: none; padding: 18px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: background 0.25s, transform 0.2s; margin-top: 8px; }
+.form-submit:hover { background: var(--coral-lt); transform: translateY(-1px); }
+.form-pwyw-note { text-align: center; margin-top: 14px; font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); font-style: italic; }
+
+/* FOOTER */
+footer { background: var(--black); padding: 56px 80px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer-logo { height: 132px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.3); transition: color 0.3s; }
+.footer-links a:hover { color: var(--coral); }
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  nav, .statement, .how, .offer, .science, .pwyw, .founder, .try-it, footer { padding-left: 40px; padding-right: 40px; }
+  .offer, .pwyw, .founder, .try-it { grid-template-columns: 1fr; gap: 48px; }
+  .steps-grid { grid-template-columns: repeat(2,1fr); }
+  .science-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  nav { padding: 12px 20px; }
+  .nav-logo { height: 56px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 24px; }
+  .statement, .how, .offer, .science, .pwyw, .founder, .try-it, footer { padding: 64px 24px; }
+  .steps-grid, .science-grid { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--light-grey); padding: 36px 0; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+  footer { flex-direction: column; gap: 28px; text-align: center; align-items: center; }
+  .footer-logo { height: 90px; }
+  .form-wrap { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <img src="ee_logo.png" alt="Elephant Eaters" class="nav-logo"/>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#science">The science</a></li>
+    <li><a href="#founder">About</a></li>
+    <li><a href="#try">Start here</a></li>
+  </ul>
+  <a href="#try" class="nav-cta">Break my elephant</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Coaching tool &mdash; physical + digital</p>
+    <p class="hero-orient">Your elephant is the goal sitting in the back of your mind. The one that feels too big to start.</p>
+    <h1 class="hero-headline">Your goal isn&rsquo;t<br/>too big.<br/>You just need<br/><em>one piece.</em></h1>
+    <p class="hero-sub">Just a few steps. Bite by bite. Watch your elephant gone in real time.</p>
+    <div class="hero-actions">
+      <a href="#try" class="btn-primary">Break my elephant &rarr;</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<div class="statement">
+  <div class="statement-line"></div>
+  <p class="statement-text"><strong>The good feeling starts here.</strong> Just one piece at a time.</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+
+  <!-- VIDEO — unhide and replace src when ready -->
+  <!--
+  <div class="video-wrap">
+    <p class="section-label">See it in action</p>
+    <video class="video-placeholder" autoplay muted loop playsinline style="width:100%;">
+      <source src="YOUR_VIDEO_FILE.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  -->
+
+  <p class="section-label">The method</p>
+  <h2 class="section-title">One elephant.<br/>Four steps.</h2>
+  <div class="steps-grid">
+    <div class="step" data-animate>
+      <div class="step-num">01</div>
+      <div class="step-title">Name your elephant.</div>
+      <div class="step-body">The goal, situation, or life change that feels impossible to start.</div>
+    </div>
+    <div class="step" data-animate style="transition-delay:0.15s">
+      <div class="step-num">02</div>
+      <div class="step-title">We break it down.</div>
+      <div class="step-body">Get your complex goal in a few digestible steps.</div>
+    </div>
+    <div class="step" data-animate style="transition-delay:0.3s">
+      <div class="step-num">03</div>
+      <div class="step-title">One piece at a time.</div>
+      <div class="step-body">Remove a puzzle piece by completing a task.</div>
+    </div>
+    <div class="step" data-animate style="transition-delay:0.45s">
+      <div class="step-num">04</div>
+      <div class="step-title">Watch your elephant gone.</div>
+      <div class="step-body">Enjoy your big achievement. Then bring us your next elephant.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="offer-text">
+    <p class="section-label">What you receive</p>
+    <h2 class="section-title">Physical kit.<br/>Digital intelligence.</h2>
+    <p class="offer-body">A custom magnetic elephant-shaped puzzle paired with a personalised sticker sheet &mdash; your steps formatted as 1&Prime;&times;1&Prime; peel-off labels, ready to apply to each piece. Put it on your fridge. Remove a piece when a step is done. Watch your elephant disappear as you achieve your goal.</p>
+    <div class="offer-products">
+      <div class="offer-product">
+        <div>
+          <div class="offer-product-name">Magnet Puzzle Set</div>
+          <div class="offer-product-desc">Reusable magnetic elephant &bull; Dry-erase surface &bull; Fine dry-erase marker included &bull; Fridge-ready &bull; Ships worldwide</div>
+        </div>
+        <div class="offer-product-price">$38 + tax</div>
+      </div>
+      <div class="offer-intl">International shipping available at additional cost.</div>
+      <div class="offer-product">
+        <div>
+          <div class="offer-product-name">Personalised PDF</div>
+          <div class="offer-product-desc">Step breakdown &bull; Print at home</div>
+        </div>
+        <div class="offer-product-price">Pay what you want</div>
+      </div>
+      <div class="offer-product">
+        <div>
+          <div class="offer-product-name">Guided Session</div>
+          <div class="offer-product-desc">30 minutes &bull; 1:1 with founder &bull; Define your elephant together</div>
+        </div>
+        <div class="offer-product-price">$120</div>
+      </div>
+    </div>
+
+    <!-- KIT PHOTO — unhide when real photo available -->
+    <!--
+    <div class="kit-photo-placeholder">
+      <p>Kit photo</p>
+      <span>Coming soon</span>
+    </div>
+    -->
+
+    <div class="cheat-block">
+      <div class="cheat-block-name">Enjoy The Cheat Block</div>
+      <div class="cheat-block-desc">You have permission to do whatever brings you a little pleasure today. The elephant will wait.</div>
+    </div>
+    <a href="#try" class="btn-primary">Start here &rarr;</a>
+  </div>
+  <div class="offer-img-wrap">
+    <img src="ee_elephant.jpg" alt="The elephant" class="offer-img"/>
+    <div class="offer-img-badge">Every output reviewed by a clinical expert before delivery</div>
+  </div>
+</section>
+
+<!-- PWYW -->
+<section class="pwyw" id="pwyw">
+  <div>
+    <p class="section-label">Pricing</p>
+    <h2 class="section-title">Pay what<br/>you want.<br/>Including nothing.</h2>
+    <p class="pwyw-body">The personalised puzzle PDF is free if you need it to be free. We mean it. The elephant doesn&rsquo;t care about your budget. It only cares that you start.</p>
+    <a href="#try" class="btn-primary">Generate my puzzle &rarr;</a>
+  </div>
+  <div>
+    <div class="pwyw-tiers">
+      <div class="pwyw-tier"><span>I really can&rsquo;t right now</span><span class="pwyw-tier-price">$0</span></div>
+      <div class="pwyw-tier"><span>A coffee for the idea</span><span class="pwyw-tier-price">$5</span></div>
+      <div class="pwyw-tier suggested"><span>This is genuinely useful</span><span class="pwyw-tier-price">$10</span></div>
+      <div class="pwyw-tier"><span>I want to support this mission</span><span class="pwyw-tier-price">Pay what you want</span></div>
+    </div>
+    <p class="pwyw-note">Any amount helps keep this free for people who need it most.</p>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="science" id="science">
+  <p class="section-label">Why it works</p>
+  <h2 class="section-title">Built on 50 years<br/>of clinical evidence.</h2>
+  <div class="science-grid">
+    <div class="science-item" data-animate>
+      <div class="science-num">01 &mdash; Behavioural Activation</div>
+      <div class="science-claim">Significantly superior to antidepressants in randomised trials</div>
+      <div class="science-evidence">Meta-analysis of 26 RCTs (n=1,524): SMD &minus;0.74. Ekers et al., PLOS ONE, 2014. <a href="https://doi.org/10.1371/journal.pone.0100100" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+    <div class="science-item" data-animate style="transition-delay:0.15s">
+      <div class="science-num">02 &mdash; Digital Delivery</div>
+      <div class="science-claim">Comparable to face-to-face therapy when delivered online</div>
+      <div class="science-evidence">Systematic review and meta-analysis of internet-based BA. Alber et al., JMIR, 2023. <a href="https://doi.org/10.2196/41643" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+    <div class="science-item" data-animate style="transition-delay:0.3s">
+      <div class="science-num">03 &mdash; Dopamine &amp; Progress</div>
+      <div class="science-claim">Completing small steps releases dopamine and builds momentum</div>
+      <div class="science-evidence">Hamid et al., Nature Neuroscience, 2016. <a href="https://doi.org/10.1038/nn.4173" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+    <div class="science-item" data-animate style="transition-delay:0.45s">
+      <div class="science-num">04 &mdash; Physical Tools</div>
+      <div class="science-claim">Paper-based planning produces 53% completion vs 33% digital</div>
+      <div class="science-evidence">Huang, Yang &amp; Morwitz, Journal of Consumer Psychology, 2023. <a href="https://doi.org/10.1002/jcpy.1297" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+    <div class="science-item" data-animate style="transition-delay:0.6s">
+      <div class="science-num">05 &mdash; Written Goals</div>
+      <div class="science-claim">Writing goals increases achievement by 33%</div>
+      <div class="science-evidence">Dominican University of California goal-setting study. <a href="https://scholar.dominican.edu/psychology-faculty-conference-presentations/3/" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+    <div class="science-item" data-animate style="transition-delay:0.75s">
+      <div class="science-num">06 &mdash; Neural Encoding</div>
+      <div class="science-claim">Physical tools produce stronger memory activation than screens</div>
+      <div class="science-evidence">Umejima et al., Frontiers in Behavioural Neuroscience, 2021. <a href="https://doi.org/10.3389/fnbeh.2021.634158" target="_blank" rel="noopener" class="science-link">&#8599;</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="founder-img-wrap">
+    <img src="ee_founder.jpg" alt="Alexandra Burikova" class="founder-img"/>
+    <div class="founder-img-caption">Founder</div>
+  </div>
+  <div class="founder-content">
+    <p class="section-label">Who built this</p>
+    <h2 class="section-title">Built by someone<br/>who has seen<br/>what stuck looks like.</h2>
+    <p class="founder-body">I spent years watching people become completely paralyzed before taking the first step. Sometimes they were going through difficult times. Sometimes the elephant was too large to look at whole.</p>
+    <p class="founder-body">The most powerful thing I ever saw work was devastatingly simple: help someone take one tiny step. Then another. Then another. Until the elephant was gone.</p>
+    <p class="founder-body">Before this, I co-created Revelations Per Minute &mdash; a group intervention now being adopted across New York State Office of Mental Health facilities.</p>
+    <p class="founder-body">I founded Elephant Eaters&trade; because I kept watching the same thing happen: people who knew exactly what they needed to do, completely unable to begin because the goal was too large to look at whole. The method draws from behavioural activation, neurobiology, and 30 years of clinical observation. Small steps. Lasting change.</p>
+    <p class="founder-body">Elephant Eaters is that insight made physical. Available to anyone who has ever stared at something overwhelming and simply could not begin.</p>
+    <div class="founder-name">Alexandra Burikova, RN, MS</div>
+    <p class="founder-bio">Nurse since 1996. Psychologist since 2003. Psychiatric Nurse Supervisor since 2024. Registered Nurse in Russia and the United States. Psychologist and Psychoanalytic Psychosomatic Practitioner in Russia.</p>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<section class="try-it" id="try">
+  <div>
+    <p class="section-label">Start here</p>
+    <h2 class="section-title">Name your<br/>elephant.</h2>
+    <p class="try-it-body">Tell us the goal that feels too big to start. We will break it into pieces you can actually do. An expert reviews every output before it reaches you. Your personalised puzzle PDF arrives by email within 24 hours.</p>
+    <p class="sticker-note">We recommend printing on 1&Prime;&times;1&Prime; sticker sheets &mdash; <a href="#" onclick="return false;">affiliate link</a></p>
+    <br/>
+    <p class="try-it-disclaimer">This is a coaching tool, not a clinical service. If you are in crisis, please contact 988 (US) or your local emergency services.</p>
+  </div>
+  <div class="form-wrap">
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-field">
+        <label class="form-label">Your name</label>
+        <input type="text" class="form-input" placeholder="First name is fine" required/>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Your email</label>
+        <input type="email" class="form-input" placeholder="Where to send your puzzle" required/>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Your elephant</label>
+        <textarea class="form-input" rows="3" placeholder="The goal that feels too big to start..." style="resize:none; font-family:inherit;" required></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">What kind of elephant is it?</label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" name="approach" id="a1" value="energy" checked/>
+            <label class="radio-label" for="a1">I&rsquo;m exhausted before I even begin.</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="approach" id="a2" value="perfectionism"/>
+            <label class="radio-label" for="a2">I have the perfectionism paralysis.</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="approach" id="a3" value="start"/>
+            <label class="radio-label" for="a3">I know what to do. I just don&rsquo;t know how.</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="approach" id="a4" value="professional"/>
+            <label class="radio-label" for="a4">I&rsquo;m a mental health professional. I want this for my clients.</label>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">Generate my puzzle &rarr;</button>
+      <p class="form-pwyw-note">Pay what you want &mdash; including nothing</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="ee_logo.png" alt="Elephant Eaters" class="footer-logo"/>
+  <ul class="footer-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#founder">About</a></li>
+    <li><a href="mailto:hello@elephanteaters.net">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+const animateEls = document.querySelectorAll('[data-animate]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+animateEls.forEach(el => observer.observe(el));
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.querySelector('input[type="text"]').value || '';
+  const email = form.querySelector('input[type="email"]').value || '';
+  const elephant = form.querySelector('textarea').value || '';
+  const approach = form.querySelector('input[name="approach"]:checked');
+  const approachText = approach ? approach.nextElementSibling.textContent.trim() : '';
+
+  const subject = encodeURIComponent('My elephant — ' + name);
+  const body = encodeURIComponent(
+    'Hi Alexandra,\n\n' +
+    'My name is ' + name + ' and here is my elephant:\n\n' +
+    elephant + '\n\n' +
+    'My situation: ' + approachText + '\n\n' +
+    'Please send my personalised puzzle steps to: ' + email + '\n\n' +
+    'Thank you.'
+  );
+
+  window.location.href = 'mailto:hello@elephanteaters.net?subject=' + subject + '&body=' + body;
+
+  const btn = form.querySelector('.form-submit');
+  btn.textContent = 'Opening your email…';
+  btn.style.background = '#2D5050';
+}
+</script>
+</body>
+</html>
